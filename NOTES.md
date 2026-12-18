@@ -178,3 +178,11 @@ Pour l’article 1, `getFournisseur().getClass().getName()` affiche `org.sebsy.c
 J’ai ensuite rechargé l’article dans un autre gestionnaire. J’ai terminé la transaction et fermé le gestionnaire avant de lire le nom. Le fournisseur était encore à charger, et j’ai obtenu ce message :
 
     org.hibernate.LazyInitializationException: Could not initialize proxy [org.sebsy.compta.domain.Fournisseur#1] - no session
+
+## Relations — Partie 2
+
+### Question 6
+
+    Caused by: org.hibernate.AnnotationException: Collection 'org.sebsy.compta.domain.Fournisseur.articles' is 'mappedBy' a property named 'id_fou' which does not exist in the target entity 'org.sebsy.compta.domain.Article'
+
+Quand j’ai mis `id_fou` dans `mappedBy`, Hibernate a cherché ce champ dans `Article`. En fait, `id_fou` est le nom de la colonne dans la base. Dans ma classe Java, le champ s’appelle `fournisseur`, donc j’ai remis `mappedBy = "fournisseur"`.
