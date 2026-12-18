@@ -13,6 +13,38 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 class RelationsTest {
 
     @Test
+    void ajouterArticleEnregistreLeBonFournisseur() {
+        try (var em = Jpa.factory().createEntityManager()) {
+            var tx = em.getTransaction();
+            tx.begin();
+            try {
+                var fournisseur = em.find(Fournisseur.class, 3L);
+                assertThat(fournisseur).isNotNull();
+
+                var article = new Article(null, "TP08-Q9", new BigDecimal("12.50"),
+                        "Article de test", true);
+                fournisseur.ajouterArticle(article);
+                em.persist(article);
+                em.flush();
+
+                var id = article.getId();
+                assertThat(id).isNotNull();
+                em.clear();
+
+                var articleRelu = em.find(Article.class, id);
+                assertThat(articleRelu).isNotNull();
+                assertThat(articleRelu.getFournisseur().getId()).isEqualTo(3L);
+
+                em.remove(articleRelu);
+                em.flush();
+                tx.commit();
+            } finally {
+                if (tx.isActive()) tx.rollback();
+            }
+        }
+    }
+
+    @Test
     void ajouterUniquementDuCoteFournisseurNeRenseignePasLaCleEtrangere()
             throws ReflectiveOperationException {
         var factory = Jpa.factory();
