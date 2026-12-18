@@ -128,3 +128,10 @@ Question 9 :
 
 Deux adresses qui ont le même numéro, la même rue, le même code postal et la même ville représentent la même adresse, donc elles n’ont pas besoin d’un identifiant à part.
 Je pourrais aussi utiliser `@Embeddable` pour le prix d’un article, parce que ça permettrait de garder le montant et sa devise ensemble.
+
+Question 12 :
+
+    [L'article 1 doit être égal à son proxy]
+    Expecting value to be true but was false
+
+Avec `autre.ref`, je lis directement le champ du proxy et la comparaison renvoie `false`. Avec `autre.getRef()`, Hibernate peut charger la référence de l’article et la comparaison renvoie `true`.

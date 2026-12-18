@@ -82,6 +82,27 @@ class IdentiteTest {
         assertThat(fournisseurs.contains(fournisseur)).isTrue();
     }
 
+    @Test
+    void articleChargeEstEgalAuProxy() {
+        Article article = em.find(Article.class, 1L);
+        assertThat(article).isNotNull();
+
+        try (EntityManager autreEm = factory.createEntityManager()) {
+            var transaction = autreEm.getTransaction();
+            transaction.begin();
+            try {
+                Article proxy = autreEm.getReference(Article.class, 1L);
+
+                assertThat(proxy.getClass()).isNotEqualTo(Article.class);
+                assertThat(article.equals(proxy))
+                        .as("L'article 1 doit être égal à son proxy")
+                        .isTrue();
+            } finally {
+                if (transaction.isActive()) transaction.rollback();
+            }
+        }
+    }
+
     @Entity
     @Table(name = "fournisseur")
     public static class FournisseurParId {
