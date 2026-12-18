@@ -190,3 +190,11 @@ Quand j’ai mis `id_fou` dans `mappedBy`, Hibernate a cherché ce champ dans `A
 ### Question 7
 
 Je n’ai pas ajouté de méthode `retirerArticle`, car chaque article doit garder un fournisseur : la colonne `id_fou` est obligatoire.
+
+## Relations — Partie 3
+
+### Question 8
+
+J’ai ajouté l’article dans la liste du fournisseur, mais son champ `fournisseur` est resté à `null`. Avec `optional = false` et `nullable = false`, Hibernate a levé une `PropertyValueException` avant l’insertion. Le compteur affichait 1 : seule la lecture du fournisseur 3 avait atteint la base.
+
+En retirant les deux attributs, j’ai vu le compteur passer à 2. Cette fois, MariaDB a reçu l’INSERT et l’a refusé avec le message `Column 'id_fou' cannot be null`. Hibernate a remonté cette erreur sous forme de `ConstraintViolationException`.
