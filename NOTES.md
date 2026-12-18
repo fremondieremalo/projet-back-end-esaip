@@ -206,3 +206,11 @@ En retirant les deux attributs, j’ai vu le compteur passer à 2. Cette fois, M
 J’ai essayé de supprimer le fournisseur 1. MariaDB a refusé avec l’erreur 1451 sur `fk_article_fournisseur`, car ses quatre articles pointent encore vers lui.
 
 J’ai refait l’essai avec un fournisseur de test et deux articles. Même résultat : sans cascade, Hibernate envoie seulement le `DELETE` du fournisseur, alors que les deux articles le référencent encore. Le rollback annule la création des données de test.
+
+### Question 12
+
+Avec la cascade, Hibernate essaie d’abord de supprimer les articles du fournisseur 1. MariaDB bloque dès le premier DELETE : une ligne de commande utilise encore cet article. Le message cite `fk_compo_article`, qui relie `compo.id_art` à `article.id`.
+
+Pour le fournisseur de test, j’ai compté 3 DELETE : un pour chacun des deux articles, puis un pour le fournisseur. Les trois passent et le rollback annule ensuite l’essai.
+
+Je ne garderais pas cette cascade pour le catalogue. Si on arrête de travailler avec un fournisseur, on veut pouvoir passer ses articles en inactif et garder leur historique.

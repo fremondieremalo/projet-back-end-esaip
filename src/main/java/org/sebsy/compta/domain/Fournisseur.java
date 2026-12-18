@@ -22,7 +22,7 @@ public class Fournisseur {
     @AttributeOverride(name = "codePostal", column = @Column(name = "code_postal"))
     private Adresse adresse;
 
-    @OneToMany(mappedBy = "fournisseur", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "fournisseur", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Article> articles = new ArrayList<>();
 
     public List<Article> getArticles() {
