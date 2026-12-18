@@ -39,4 +39,16 @@ public class Bon {
 
     public Statut getStatut() { return statut; }
     public void setStatut(Statut statut) { this.statut = statut; }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Bon autre)) return false;
+        return numero == autre.getNumero();
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(numero);
+    }
 }

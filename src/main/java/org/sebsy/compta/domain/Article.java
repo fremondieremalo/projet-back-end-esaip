@@ -65,4 +65,16 @@ public class Article {
 
     public boolean isActif() { return actif; }
     public void setActif(boolean actif) { this.actif = actif; }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Article autre)) return false;
+        return ref != null && ref.equals(autre.getRef());
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hashCode(ref);
+    }
 }
