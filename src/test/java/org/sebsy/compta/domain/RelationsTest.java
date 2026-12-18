@@ -13,6 +13,32 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 class RelationsTest {
 
     @Test
+    void leFournisseur1AQuatreArticles() {
+        Jpa.factory().inTransaction(em -> {
+            var fournisseur = em.find(Fournisseur.class, 1L);
+            assertThat(fournisseur).isNotNull();
+            assertThat(fournisseur.getArticles()).hasSize(4);
+        });
+    }
+
+    @Test
+    void lireLeNomDuFournisseurApresFermetureLeveUneException() {
+        Article article = Jpa.factory().fromTransaction(em -> {
+            var articleCharge = em.find(Article.class, 1L);
+            assertThat(articleCharge).isNotNull();
+
+            var fournisseur = articleCharge.getFournisseur();
+            assertThat(fournisseur.getClass()).isNotEqualTo(Fournisseur.class);
+            assertThat(org.hibernate.Hibernate.isInitialized(fournisseur)).isFalse();
+
+            return articleCharge;
+        });
+
+        var erreur = catchThrowable(() -> article.getFournisseur().getNom());
+        assertThat(erreur).isInstanceOf(org.hibernate.LazyInitializationException.class);
+    }
+
+    @Test
     void ajouterArticleEnregistreLeBonFournisseur() {
         try (var em = Jpa.factory().createEntityManager()) {
             var tx = em.getTransaction();
