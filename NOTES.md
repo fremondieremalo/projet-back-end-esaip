@@ -114,3 +114,12 @@ Question 7 :
 DEBUG org.hibernate.SQL - select b1_0.id,b1_0.date_cmde,b1_0.delai,b1_0.numero,b1_0.statut from bon b1_0 order by b1_0.numero
 Échec de l'insertion. Message d'erreur : Null value was assigned to a property [class org.sebsy.compta.domain.Bon.delai] of primitive type: 'org.sebsy.compta.domain.Bon.delai' (setter)
 -> car int != Integer, int est un type de données primitif alors que Integer est une classe qui représente un objet, dans la lecture de données on utilise la classe et pas le type primitif
+
+Question 8 :
+
+`Schema validation: wrong column type encountered in column [statut] in table [bon]; found [varchar (Types#VARCHAR)], but expecting [tinyint (Types#TINYINT)]`
+
+Avec `ORDINAL`, Hibernate attend un nombre alors que la base contient le nom du statut.
+
+Quand j’ai déplacé `ANNULE` juste avant `LIVRE`, la position de `LIVRE` est passée de 2 à 3. J’ai relancé le programme et les bons 1 à 5 affichaient toujours `LIVRE`, parce qu’avec `STRING`, Hibernate lit le nom du statut. Si la base avait gardé le nombre 2, ces cinq bons auraient affiché `ANNULE`, puisque c’est lui qui se retrouve à la position 2.
+
