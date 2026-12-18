@@ -23,7 +23,17 @@ public class Bon {
     @Column(length = 20, nullable = false)
     private Statut statut;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_fou", nullable = false)
+    private Fournisseur fournisseur;
+
     public Bon() {}
+
+    public Bon(int numero, LocalDateTime dateCommande, Fournisseur fournisseur) {
+        this.numero = numero;
+        this.dateCommande = dateCommande;
+        this.fournisseur = fournisseur;
+    }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -39,6 +49,14 @@ public class Bon {
 
     public Statut getStatut() { return statut; }
     public void setStatut(Statut statut) { this.statut = statut; }
+
+    public Fournisseur getFournisseur() {
+        return fournisseur;
+    }
+
+    void setFournisseur(Fournisseur fournisseur) {
+        this.fournisseur = fournisseur;
+    }
 
     @Override
     public boolean equals(Object obj) {

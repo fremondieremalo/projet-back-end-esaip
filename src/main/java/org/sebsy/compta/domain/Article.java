@@ -24,6 +24,18 @@ public class Article {
     @Transient
     private BigDecimal prixTtc;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "id_fou", nullable = false)
+    private Fournisseur fournisseur;
+
+    public Fournisseur getFournisseur() {
+        return fournisseur;
+    }
+
+    void setFournisseur(Fournisseur fournisseur) {
+        this.fournisseur = fournisseur;
+    }
+
     public Article() {}
 
     public Article(Long id, String ref, BigDecimal prix, String designation, boolean actif) {

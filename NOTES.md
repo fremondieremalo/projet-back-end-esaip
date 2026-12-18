@@ -135,3 +135,46 @@ Question 12 :
     Expecting value to be true but was false
 
 Avec `autre.ref`, je lis directement le champ du proxy et la comparaison renvoie `false`. Avec `autre.getRef()`, Hibernate peut charger la référence de l’article et la comparaison renvoie `true`.
+
+## Relations — Partie 1
+
+### Question 2
+
+    Schema validation: missing column [fournisseur_id] in table [article]
+
+Quand j’ai enlevé `@JoinColumn`, Hibernate a cherché `fournisseur_id`. Il a pris le nom du champ Java (`fournisseur`) et celui de la clé primaire du fournisseur (`id`), avec un tiret du bas entre les deux. Dans ma base, la colonne s’appelle `id_fou`, donc j’ai remis l’annotation.
+
+### Question 3 — Ma prédiction du 18/12/2026 à 11:10
+
+- Avec LAZY, je pense qu’il faudra 1 requête pour charger l’article 1.
+- Avec LAZY, je pense qu’une seule requête suffira aussi pour toute la liste, puisque je ne consulte aucun fournisseur.
+- Avec le chargement par défaut, je prévois 2 requêtes pour l’article 1 : une pour l’article et une pour son fournisseur.
+- Avec le chargement par défaut, je prévois 1 seule requête pour toute la liste, car j’imagine qu’Hibernate fera une jointure pour récupérer les fournisseurs en même temps.
+
+
+### Question 3 — Mes résultats
+
+| Chargement | Article 1 | Liste des 12 articles |
+|---|---:|---:|
+| LAZY | 1 requête | 1 requête |
+| Par défaut (EAGER) | 1 requête | 4 requêtes |
+
+Avec LAZY, j’avais vu juste : je ne demande aucune info sur les fournisseurs, donc une seule requête suffit dans les deux cas.
+Avec le chargement par défaut, je pensais que charger l’article 1 prendrait deux requêtes. En fait, Hibernate récupère aussi son fournisseur avec une jointure.
+Pour la liste, je pensais qu’il ferait la même jointure. Il charge d’abord les 12 articles, puis lance une requête pour chacun des 3 fournisseurs différents. Ça fait 4 requêtes en tout.
+
+SQL obtenu pour la liste avec le chargement par défaut :
+
+    select a1_0.id,a1_0.actif,a1_0.designation,a1_0.id_fou,a1_0.prix,a1_0.ref from article a1_0
+    select f1_0.id,f1_0.rue,f1_0.code_postal,f1_0.ville,f1_0.nom from fournisseur f1_0 where f1_0.id=?
+    select f1_0.id,f1_0.rue,f1_0.code_postal,f1_0.ville,f1_0.nom from fournisseur f1_0 where f1_0.id=?
+    select f1_0.id,f1_0.rue,f1_0.code_postal,f1_0.ville,f1_0.nom from fournisseur f1_0 where f1_0.id=?
+
+### Question 4 — Le proxy du fournisseur
+
+Pour l’article 1, `getFournisseur().getClass().getName()` affiche `org.sebsy.compta.domain.Fournisseur$HibernateProxy`.
+`getId()` me donne 1 sans lancer de requête : Hibernate connaît déjà cet identifiant grâce à `id_fou`. Quand j’appelle `getNom()`, une requête part et j’obtiens « Française d'Imports ».
+
+J’ai ensuite rechargé l’article dans un autre gestionnaire. J’ai terminé la transaction et fermé le gestionnaire avant de lire le nom. Le fournisseur était encore à charger, et j’ai obtenu ce message :
+
+    org.hibernate.LazyInitializationException: Could not initialize proxy [org.sebsy.compta.domain.Fournisseur#1] - no session
