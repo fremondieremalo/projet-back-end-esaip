@@ -186,3 +186,7 @@ J’ai ensuite rechargé l’article dans un autre gestionnaire. J’ai terminé
     Caused by: org.hibernate.AnnotationException: Collection 'org.sebsy.compta.domain.Fournisseur.articles' is 'mappedBy' a property named 'id_fou' which does not exist in the target entity 'org.sebsy.compta.domain.Article'
 
 Quand j’ai mis `id_fou` dans `mappedBy`, Hibernate a cherché ce champ dans `Article`. En fait, `id_fou` est le nom de la colonne dans la base. Dans ma classe Java, le champ s’appelle `fournisseur`, donc j’ai remis `mappedBy = "fournisseur"`.
+
+### Question 7
+
+Je n’ai pas ajouté de méthode `retirerArticle`, car chaque article doit garder un fournisseur : la colonne `id_fou` est obligatoire.

@@ -29,6 +29,12 @@ public class Fournisseur {
         return List.copyOf(articles);
     }
 
+    public void ajouterArticle(Article article) {
+        Objects.requireNonNull(article, "article");
+        articles.add(article);
+        article.setFournisseur(this);
+    }
+
     protected Fournisseur() {
     }
 
