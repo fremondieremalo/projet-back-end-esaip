@@ -123,3 +123,8 @@ Avec `ORDINAL`, Hibernate attend un nombre alors que la base contient le nom du 
 
 Quand j’ai déplacé `ANNULE` juste avant `LIVRE`, la position de `LIVRE` est passée de 2 à 3. J’ai relancé le programme et les bons 1 à 5 affichaient toujours `LIVRE`, parce qu’avec `STRING`, Hibernate lit le nom du statut. Si la base avait gardé le nombre 2, ces cinq bons auraient affiché `ANNULE`, puisque c’est lui qui se retrouve à la position 2.
 
+
+Question 9 :
+
+Deux adresses qui ont le même numéro, la même rue, le même code postal et la même ville représentent la même adresse, donc elles n’ont pas besoin d’un identifiant à part.
+Je pourrais aussi utiliser `@Embeddable` pour le prix d’un article, parce que ça permettrait de garder le montant et sa devise ensemble.
