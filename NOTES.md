@@ -198,3 +198,11 @@ Je n’ai pas ajouté de méthode `retirerArticle`, car chaque article doit gard
 J’ai ajouté l’article dans la liste du fournisseur, mais son champ `fournisseur` est resté à `null`. Avec `optional = false` et `nullable = false`, Hibernate a levé une `PropertyValueException` avant l’insertion. Le compteur affichait 1 : seule la lecture du fournisseur 3 avait atteint la base.
 
 En retirant les deux attributs, j’ai vu le compteur passer à 2. Cette fois, MariaDB a reçu l’INSERT et l’a refusé avec le message `Column 'id_fou' cannot be null`. Hibernate a remonté cette erreur sous forme de `ConstraintViolationException`.
+
+## Relations — Partie 4
+
+### Question 11
+
+J’ai essayé de supprimer le fournisseur 1. MariaDB a refusé avec l’erreur 1451 sur `fk_article_fournisseur`, car ses quatre articles pointent encore vers lui.
+
+J’ai refait l’essai avec un fournisseur de test et deux articles. Même résultat : sans cascade, Hibernate envoie seulement le `DELETE` du fournisseur, alors que les deux articles le référencent encore. Le rollback annule la création des données de test.
