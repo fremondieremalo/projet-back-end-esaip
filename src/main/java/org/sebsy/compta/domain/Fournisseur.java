@@ -2,6 +2,9 @@ package org.sebsy.compta.domain;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import java.util.Objects;
 
 import static jakarta.persistence.GenerationType.IDENTITY;
@@ -18,6 +21,13 @@ public class Fournisseur {
     @Embedded
     @AttributeOverride(name = "codePostal", column = @Column(name = "code_postal"))
     private Adresse adresse;
+
+    @OneToMany(mappedBy = "fournisseur", fetch = FetchType.LAZY)
+    private List<Article> articles = new ArrayList<>();
+
+    public List<Article> getArticles() {
+        return List.copyOf(articles);
+    }
 
     protected Fournisseur() {
     }
