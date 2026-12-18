@@ -214,3 +214,10 @@ Avec la cascade, Hibernate essaie d’abord de supprimer les articles du fournis
 Pour le fournisseur de test, j’ai compté 3 DELETE : un pour chacun des deux articles, puis un pour le fournisseur. Les trois passent et le rollback annule ensuite l’essai.
 
 Je ne garderais pas cette cascade pour le catalogue. Si on arrête de travailler avec un fournisseur, on veut pouvoir passer ses articles en inactif et garder leur historique.
+
+### Question 13
+
+Pour choisir, je me pose une question : si je supprime le parent, est-ce que l’enfant doit aussi disparaître selon les règles du métier ?
+
+- Fournisseur et article : c’est une agrégation. On garde l’article dans le catalogue et dans l’historique des commandes, même quand on arrête de travailler avec son fournisseur.
+- Bon et ligne de commande (`compo`) : c’est une composition. Une ligne appartient à un bon précis et n’a plus de raison d’exister si ce bon est supprimé.
